@@ -29,6 +29,16 @@ import {
 import { LoadEstimator } from "../components/LoadEstimator";
 import { ProjectModal } from "../components/ProjectModal";
 import { QuoteForm } from "../components/QuoteForm";
+import { CircuitBlock } from "../components/CircuitBlock";
+
+export interface CircuitControl {
+  isEnergized: (id: string) => boolean;
+  isActive: (id: string) => boolean;
+}
+
+interface SinglePagePortfolioProps {
+  circuits: CircuitControl;
+}
 
 const SERVICE_ICONS = [Sun, BatteryCharging, Zap, Wrench];
 const CATEGORIES: Array<"All" | ProjectCategory> = [
@@ -39,7 +49,7 @@ const CATEGORIES: Array<"All" | ProjectCategory> = [
   "Commercial",
 ];
 
-export function SinglePagePortfolio() {
+export function SinglePagePortfolio({ circuits }: SinglePagePortfolioProps) {
   const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>("All");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [quotePrefill, setQuotePrefill] = useState("");
@@ -58,6 +68,14 @@ export function SinglePagePortfolio() {
   return (
     <div>
       {/* Hero */}
+      <CircuitBlock
+        circuitId="sp-hero"
+        circuitCode="CKT-01 · MAIN BUS"
+        voltageLabel="48V DC / 230V AC"
+        darkSurface
+        energized={circuits.isEnergized("sp-hero")}
+        active={circuits.isActive("sp-hero")}
+      >
       <section
         id="sp-top"
         className="relative bg-[#0B0F14] text-white spec-grid-bg overflow-hidden"
@@ -149,8 +167,15 @@ export function SinglePagePortfolio() {
           </div>
         </div>
       </section>
+      </CircuitBlock>
 
       {/* Services */}
+      <CircuitBlock
+        circuitId="sp-services"
+        circuitCode="CKT-02 · SERVICES"
+        energized={circuits.isEnergized("sp-services")}
+        active={circuits.isActive("sp-services")}
+      >
       <section id="sp-services" className="py-16 sm:py-20 bg-[#F6F7F9]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
@@ -220,8 +245,15 @@ export function SinglePagePortfolio() {
           </div>
         </div>
       </section>
+      </CircuitBlock>
 
       {/* Projects */}
+      <CircuitBlock
+        circuitId="sp-projects"
+        circuitCode="CKT-03 · INSTALLATIONS"
+        energized={circuits.isEnergized("sp-projects")}
+        active={circuits.isActive("sp-projects")}
+      >
       <section id="sp-projects" className="py-16 sm:py-20 bg-white border-y border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -321,8 +353,16 @@ export function SinglePagePortfolio() {
           </div>
         </div>
       </section>
+      </CircuitBlock>
 
       {/* Interactive Load Estimator */}
+      <CircuitBlock
+        circuitId="sp-estimator"
+        circuitCode="CKT-04 · LOAD SIZING"
+        voltageLabel="MPPT CALC"
+        energized={circuits.isEnergized("sp-estimator")}
+        active={circuits.isActive("sp-estimator")}
+      >
       <section id="sp-estimator" className="py-16 sm:py-20 bg-[#F6F7F9]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
@@ -341,8 +381,15 @@ export function SinglePagePortfolio() {
           <LoadEstimator onSendToQuote={jumpToContactWithNotes} />
         </div>
       </section>
+      </CircuitBlock>
 
       {/* About Aderoju & Process */}
+      <CircuitBlock
+        circuitId="sp-about"
+        circuitCode="CKT-05 · STANDARDS"
+        energized={circuits.isEnergized("sp-about")}
+        active={circuits.isActive("sp-about")}
+      >
       <section id="sp-about" className="py-16 sm:py-20 bg-white border-t border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-16">
@@ -421,8 +468,15 @@ export function SinglePagePortfolio() {
           </div>
         </div>
       </section>
+      </CircuitBlock>
 
       {/* Hardware brands & Testimonials */}
+      <CircuitBlock
+        circuitId="sp-trust"
+        circuitCode="CKT-06 · PARTNERS"
+        energized={circuits.isEnergized("sp-trust")}
+        active={circuits.isActive("sp-trust")}
+      >
       <section className="py-16 bg-[#F6F7F9] border-t border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
@@ -459,8 +513,15 @@ export function SinglePagePortfolio() {
           </div>
         </div>
       </section>
+      </CircuitBlock>
 
       {/* Contact */}
+      <CircuitBlock
+        circuitId="sp-contact"
+        circuitCode="CKT-07 · SITE AUDIT"
+        energized={circuits.isEnergized("sp-contact")}
+        active={circuits.isActive("sp-contact")}
+      >
       <section id="sp-contact" className="py-16 sm:py-20 bg-white border-t border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 items-start">
@@ -521,6 +582,7 @@ export function SinglePagePortfolio() {
           </div>
         </div>
       </section>
+      </CircuitBlock>
 
       <ProjectModal
         project={selectedProject}

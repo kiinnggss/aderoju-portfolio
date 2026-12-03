@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Layers, LayoutList, Menu, MessageCircle, Phone, X, Zap } from "lucide-react";
 import { COMPANY } from "./data/portfolioData";
 import { SinglePagePortfolio } from "./pages/SinglePagePortfolio";
 import { MultiPagePortfolio, type MultiPageRoute } from "./pages/MultiPagePortfolio";
+import { SolarBusLayer, type SolarStage } from "./components/SolarBusLayer";
 
 type DemoMode = "single" | "multi";
 
@@ -27,12 +28,156 @@ function parseHash(): { mode: DemoMode; page: MultiPageRoute; slug: string | nul
   return { mode: "single", page: "home", slug: null };
 }
 
+function getCircuitIds(mode: DemoMode, page: MultiPageRoute, slug: string | null): string[] {
+  if (mode === "single") {
+    return [
+      "sp-hero",
+      "sp-services",
+      "sp-projects",
+      "sp-estimator",
+      "sp-about",
+      "sp-trust",
+      "sp-contact",
+    ];
+  }
+  if (page === "projects" && slug) {
+    return ["mp-project-detail-hero", "mp-project-detail-body"];
+  }
+  switch (page) {
+    case "home":
+      return [
+        "mp-home-hero",
+        "mp-home-services",
+        "mp-home-projects",
+        "mp-home-estimator",
+        "mp-home-testimonials",
+      ];
+    case "services":
+      return ["mp-services-hero", "mp-services-list", "mp-services-faq"];
+    case "projects":
+      return ["mp-projects-hero", "mp-projects-grid"];
+    case "estimator":
+      return ["mp-estimator-hero", "mp-estimator-tool"];
+    case "about":
+      return ["mp-about-hero", "mp-about-body"];
+    case "contact":
+      return ["mp-contact-hero", "mp-contact-body"];
+  }
+}
+
 export default function App() {
   const initial = parseHash();
   const [mode, setMode] = useState<DemoMode>(initial.mode);
   const [multiPage, setMultiPage] = useState<MultiPageRoute>(initial.page);
   const [projectSlug, setProjectSlug] = useState<string | null>(initial.slug);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Solar commissioning state
+  const [solarStage, setSolarStage] = useState<SolarStage>(0);
+  const [energizedIds, setEnergizedIds] = useState<Set<string>>(new Set());
+  const [activeCircuitId, setActiveCircuitId] = useState<string | null>(null);
+  const [statusText, setStatusText] = useState("INITIALIZING PV ARRAY");
+  const [isBusy, setIsBusy] = useState(true);
+  const [replayNonce, setReplayNonce] = useState(0);
+  const timersRef = useRef<number[]>([]);
+
+  const circuitIds = useMemo(
+    () => getCircuitIds(mode, multiPage, projectSlug),
+    [mode, multiPage, projectSlug]
+  );
+
+  const clearTimers = () => {
+    for (const id of timersRef.current) {
+      window.clearTimeout(id);
+    }
+    timersRef.current = [];
+  };
+
+  useEffect(() => {
+    clearTimers();
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion && replayNonce === 0) {
+      setSolarStage(4);
+      setEnergizedIds(new Set(circuitIds));
+      setActiveCircuitId(null);
+      setStatusText("GRID ONLINE · 230V AC");
+      setIsBusy(false);
+      return;
+    }
+
+    setSolarStage(0);
+    setEnergizedIds(new Set());
+    setActiveCircuitId(null);
+    setIsBusy(true);
+    setStatusText("PV ARRAY · 6.6 kWp");
+
+    const schedule = (ms: number, fn: () => void) => {
+      const id = window.setTimeout(fn, ms);
+      timersRef.current.push(id);
+    };
+
+    // Stage 1-4: Solar hardware commissioning sequence
+    schedule(60, () => {
+      setSolarStage(1);
+      setStatusText("PV ARRAY · 6.6 kWp ONLINE");
+    });
+    schedule(220, () => {
+      setSolarStage(2);
+      setStatusText("MPPT · DC-DC LOCK");
+    });
+    schedule(380, () => {
+      setSolarStage(3);
+      setStatusText("LiFePO4 · 48V BUS READY");
+    });
+    schedule(540, () => {
+      setSolarStage(4);
+      setStatusText("INVERTER · 230V AC PURE SINE");
+    });
+
+    // Stage 5+: Energize each page circuit in sequence
+    let cursorMs = 700;
+    circuitIds.forEach((cid, idx) => {
+      const num = String(idx + 1).padStart(2, "0");
+      schedule(cursorMs, () => {
+        setActiveCircuitId(cid);
+        setStatusText(`ENERGIZING CKT-${num}`);
+      });
+      schedule(cursorMs + 220, () => {
+        setEnergizedIds((prev) => {
+          const next = new Set(prev);
+          next.add(cid);
+          return next;
+        });
+      });
+      cursorMs += 340;
+    });
+
+    schedule(cursorMs + 140, () => {
+      setActiveCircuitId(null);
+      setIsBusy(false);
+      setStatusText("GRID ONLINE · 230V AC");
+    });
+
+    return () => clearTimers();
+  }, [circuitIds, replayNonce]);
+
+  const handlePowerAll = () => {
+    clearTimers();
+    setSolarStage(4);
+    setEnergizedIds(new Set(circuitIds));
+    setActiveCircuitId(null);
+    setIsBusy(false);
+    setStatusText("GRID ONLINE · 230V AC");
+  };
+
+  const handleReplay = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setReplayNonce((n) => n + 1);
+  };
 
   useEffect(() => {
     const onHashChange = () => {
@@ -63,6 +208,11 @@ export default function App() {
     setMobileMenuOpen(false);
     window.location.hash = slug ? `/multi/${nextPage}/${slug}` : `/multi/${nextPage}`;
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const circuits = {
+    isEnergized: (id: string) => energizedIds.has(id),
+    isActive: (id: string) => activeCircuitId === id,
   };
 
   const singleNavItems = [
@@ -252,15 +402,28 @@ export default function App() {
         )}
       </header>
 
+      {/* Solar Circuit Commissioning Bus & Telemetry */}
+      <SolarBusLayer
+        activeCircuitId={activeCircuitId}
+        solarStage={solarStage}
+        energizedCount={energizedIds.size}
+        totalCount={circuitIds.length}
+        statusText={statusText}
+        isBusy={isBusy}
+        onPowerAll={handlePowerAll}
+        onReplay={handleReplay}
+      />
+
       {/* Main Content */}
       <main className="flex-1">
         {mode === "single" ? (
-          <SinglePagePortfolio />
+          <SinglePagePortfolio circuits={circuits} />
         ) : (
           <MultiPagePortfolio
             page={multiPage}
             projectSlug={projectSlug}
             onNavigate={navigateMulti}
+            circuits={circuits}
           />
         )}
       </main>

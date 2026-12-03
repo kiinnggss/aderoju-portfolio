@@ -31,6 +31,8 @@ import {
 } from "../data/portfolioData";
 import { LoadEstimator } from "../components/LoadEstimator";
 import { QuoteForm } from "../components/QuoteForm";
+import { CircuitBlock } from "../components/CircuitBlock";
+import type { CircuitControl } from "./SinglePagePortfolio";
 
 export type MultiPageRoute =
   | "home"
@@ -44,6 +46,7 @@ interface MultiPagePortfolioProps {
   page: MultiPageRoute;
   projectSlug: string | null;
   onNavigate: (page: MultiPageRoute, slug?: string | null) => void;
+  circuits: CircuitControl;
 }
 
 const SERVICE_ICONS = [Sun, BatteryCharging, Zap, Wrench];
@@ -59,6 +62,7 @@ export function MultiPagePortfolio({
   page,
   projectSlug,
   onNavigate,
+  circuits,
 }: MultiPagePortfolioProps) {
   const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>("All");
   const [quotePrefill, setQuotePrefill] = useState("");
@@ -76,6 +80,13 @@ export function MultiPagePortfolio({
 
     return (
       <div>
+        <CircuitBlock
+          circuitId="mp-project-detail-hero"
+          circuitCode="CKT-01 · CASE SPEC"
+          darkSurface
+          energized={circuits.isEnergized("mp-project-detail-hero")}
+          active={circuits.isActive("mp-project-detail-hero")}
+        >
         <section className="bg-[#0B0F14] text-white py-12 sm:py-16 spec-grid-bg">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <button
@@ -125,7 +136,14 @@ export function MultiPagePortfolio({
             </div>
           </div>
         </section>
+        </CircuitBlock>
 
+        <CircuitBlock
+          circuitId="mp-project-detail-body"
+          circuitCode="CKT-02 · BUILD LOG"
+          energized={circuits.isEnergized("mp-project-detail-body")}
+          active={circuits.isActive("mp-project-detail-body")}
+        >
         <section className="py-14 bg-white">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-2xl overflow-hidden border border-slate-200 mb-12 bg-slate-900">
@@ -228,6 +246,7 @@ export function MultiPagePortfolio({
             </div>
           </div>
         </section>
+        </CircuitBlock>
       </div>
     );
   }
@@ -236,6 +255,14 @@ export function MultiPagePortfolio({
   if (page === "home") {
     return (
       <div>
+        <CircuitBlock
+          circuitId="mp-home-hero"
+          circuitCode="CKT-01 · MAIN BUS"
+          voltageLabel="48V DC / 230V AC"
+          darkSurface
+          energized={circuits.isEnergized("mp-home-hero")}
+          active={circuits.isActive("mp-home-hero")}
+        >
         <section className="bg-[#0B0F14] text-white spec-grid-bg">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24">
             <div className="grid lg:grid-cols-12 gap-12 items-center">
@@ -292,8 +319,15 @@ export function MultiPagePortfolio({
             </div>
           </div>
         </section>
+        </CircuitBlock>
 
         {/* Home: Services Summary */}
+        <CircuitBlock
+          circuitId="mp-home-services"
+          circuitCode="CKT-02 · SERVICES"
+          energized={circuits.isEnergized("mp-home-services")}
+          active={circuits.isActive("mp-home-services")}
+        >
         <section className="py-16 bg-[#F6F7F9]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
@@ -347,8 +381,15 @@ export function MultiPagePortfolio({
             </div>
           </div>
         </section>
+        </CircuitBlock>
 
         {/* Home: Featured Projects Preview */}
+        <CircuitBlock
+          circuitId="mp-home-projects"
+          circuitCode="CKT-03 · PROJECTS"
+          energized={circuits.isEnergized("mp-home-projects")}
+          active={circuits.isActive("mp-home-projects")}
+        >
         <section className="py-16 bg-white border-y border-slate-200">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
@@ -398,8 +439,16 @@ export function MultiPagePortfolio({
             </div>
           </div>
         </section>
+        </CircuitBlock>
 
         {/* Home: Estimator Banner */}
+        <CircuitBlock
+          circuitId="mp-home-estimator"
+          circuitCode="CKT-04 · SIZING BUS"
+          darkSurface
+          energized={circuits.isEnergized("mp-home-estimator")}
+          active={circuits.isActive("mp-home-estimator")}
+        >
         <section className="py-16 bg-[#0B0F14] text-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
@@ -424,8 +473,15 @@ export function MultiPagePortfolio({
             </button>
           </div>
         </section>
+        </CircuitBlock>
 
         {/* Home: Testimonials */}
+        <CircuitBlock
+          circuitId="mp-home-testimonials"
+          circuitCode="CKT-05 · CLIENT PROOF"
+          energized={circuits.isEnergized("mp-home-testimonials")}
+          active={circuits.isActive("mp-home-testimonials")}
+        >
         <section className="py-16 bg-[#F6F7F9]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-3 gap-6">
@@ -444,6 +500,7 @@ export function MultiPagePortfolio({
             </div>
           </div>
         </section>
+        </CircuitBlock>
       </div>
     );
   }
@@ -452,6 +509,13 @@ export function MultiPagePortfolio({
   if (page === "services") {
     return (
       <div>
+        <CircuitBlock
+          circuitId="mp-services-hero"
+          circuitCode="CKT-01 · CATALOG"
+          darkSurface
+          energized={circuits.isEnergized("mp-services-hero")}
+          active={circuits.isActive("mp-services-hero")}
+        >
         <section className="bg-[#0B0F14] text-white py-14 sm:py-16 spec-grid-bg">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <p className="font-mono text-xs uppercase tracking-widest text-amber-400 mb-2">
@@ -466,7 +530,14 @@ export function MultiPagePortfolio({
             </p>
           </div>
         </section>
+        </CircuitBlock>
 
+        <CircuitBlock
+          circuitId="mp-services-list"
+          circuitCode="CKT-02 · PILLARS"
+          energized={circuits.isEnergized("mp-services-list")}
+          active={circuits.isActive("mp-services-list")}
+        >
         <section className="py-14 bg-[#F6F7F9]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
             {SERVICES.map((service, idx) => {
@@ -522,8 +593,15 @@ export function MultiPagePortfolio({
             })}
           </div>
         </section>
+        </CircuitBlock>
 
         {/* FAQs */}
+        <CircuitBlock
+          circuitId="mp-services-faq"
+          circuitCode="CKT-03 · TECH FAQ"
+          energized={circuits.isEnergized("mp-services-faq")}
+          active={circuits.isActive("mp-services-faq")}
+        >
         <section className="py-14 bg-white border-t border-slate-200">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 mb-6">
@@ -557,6 +635,7 @@ export function MultiPagePortfolio({
             </div>
           </div>
         </section>
+        </CircuitBlock>
       </div>
     );
   }
@@ -570,6 +649,13 @@ export function MultiPagePortfolio({
 
     return (
       <div>
+        <CircuitBlock
+          circuitId="mp-projects-hero"
+          circuitCode="CKT-01 · ARCHIVE"
+          darkSurface
+          energized={circuits.isEnergized("mp-projects-hero")}
+          active={circuits.isActive("mp-projects-hero")}
+        >
         <section className="bg-[#0B0F14] text-white py-14 sm:py-16 spec-grid-bg">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <p className="font-mono text-xs uppercase tracking-widest text-amber-400 mb-2">
@@ -584,7 +670,14 @@ export function MultiPagePortfolio({
             </p>
           </div>
         </section>
+        </CircuitBlock>
 
+        <CircuitBlock
+          circuitId="mp-projects-grid"
+          circuitCode="CKT-02 · CASE STUDIES"
+          energized={circuits.isEnergized("mp-projects-grid")}
+          active={circuits.isActive("mp-projects-grid")}
+        >
         <section className="py-14 bg-[#F6F7F9]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap gap-2 mb-8">
@@ -665,6 +758,7 @@ export function MultiPagePortfolio({
             </div>
           </div>
         </section>
+        </CircuitBlock>
       </div>
     );
   }
@@ -673,6 +767,13 @@ export function MultiPagePortfolio({
   if (page === "estimator") {
     return (
       <div>
+        <CircuitBlock
+          circuitId="mp-estimator-hero"
+          circuitCode="CKT-01 · SIZING"
+          darkSurface
+          energized={circuits.isEnergized("mp-estimator-hero")}
+          active={circuits.isActive("mp-estimator-hero")}
+        >
         <section className="bg-[#0B0F14] text-white py-14 sm:py-16 spec-grid-bg">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <p className="font-mono text-xs uppercase tracking-widest text-amber-400 mb-2">
@@ -687,12 +788,21 @@ export function MultiPagePortfolio({
             </p>
           </div>
         </section>
+        </CircuitBlock>
 
+        <CircuitBlock
+          circuitId="mp-estimator-tool"
+          circuitCode="CKT-02 · LOAD CALC"
+          voltageLabel="MPPT CALC"
+          energized={circuits.isEnergized("mp-estimator-tool")}
+          active={circuits.isActive("mp-estimator-tool")}
+        >
         <section className="py-14 bg-[#F6F7F9]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <LoadEstimator expanded onSendToQuote={goToContactWithNotes} />
           </div>
         </section>
+        </CircuitBlock>
       </div>
     );
   }
@@ -701,6 +811,13 @@ export function MultiPagePortfolio({
   if (page === "about") {
     return (
       <div>
+        <CircuitBlock
+          circuitId="mp-about-hero"
+          circuitCode="CKT-01 · PROFILE"
+          darkSurface
+          energized={circuits.isEnergized("mp-about-hero")}
+          active={circuits.isActive("mp-about-hero")}
+        >
         <section className="bg-[#0B0F14] text-white py-14 sm:py-16 spec-grid-bg">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <p className="font-mono text-xs uppercase tracking-widest text-amber-400 mb-2">
@@ -711,7 +828,14 @@ export function MultiPagePortfolio({
             </h1>
           </div>
         </section>
+        </CircuitBlock>
 
+        <CircuitBlock
+          circuitId="mp-about-body"
+          circuitCode="CKT-02 · STANDARDS"
+          energized={circuits.isEnergized("mp-about-body")}
+          active={circuits.isActive("mp-about-body")}
+        >
         <section className="py-14 bg-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-12 gap-10 items-center mb-16">
@@ -789,6 +913,7 @@ export function MultiPagePortfolio({
             </div>
           </div>
         </section>
+        </CircuitBlock>
       </div>
     );
   }
@@ -796,6 +921,13 @@ export function MultiPagePortfolio({
   // Dedicated CONTACT Page
   return (
     <div>
+      <CircuitBlock
+        circuitId="mp-contact-hero"
+        circuitCode="CKT-01 · DISPATCH"
+        darkSurface
+        energized={circuits.isEnergized("mp-contact-hero")}
+        active={circuits.isActive("mp-contact-hero")}
+      >
       <section className="bg-[#0B0F14] text-white py-14 sm:py-16 spec-grid-bg">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-xs uppercase tracking-widest text-amber-400 mb-2">
@@ -810,7 +942,14 @@ export function MultiPagePortfolio({
           </p>
         </div>
       </section>
+      </CircuitBlock>
 
+      <CircuitBlock
+        circuitId="mp-contact-body"
+        circuitCode="CKT-02 · QUOTE FORM"
+        energized={circuits.isEnergized("mp-contact-body")}
+        active={circuits.isActive("mp-contact-body")}
+      >
       <section className="py-14 bg-[#F6F7F9]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 space-y-6">
@@ -858,6 +997,7 @@ export function MultiPagePortfolio({
           </div>
         </div>
       </section>
+      </CircuitBlock>
     </div>
   );
 }
