@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: "Barlow Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -14,8 +14,8 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #06090d;
-    color: #f1f5f9;
+    background-color: #ffffff;
+    color: #0b1f16;
     overflow-x: clip;
   }
 
@@ -24,45 +24,38 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: 0.015em;
+    letter-spacing: -0.025em;
   }
 }
 
-/* Subtle tactile inline SVG film grain */
-.grain-overlay {
+/* Subtle paper grain over daylight surfaces */
+.daylight-grain {
   position: fixed;
   inset: 0;
   z-index: 80;
   pointer-events: none;
-  opacity: 0.03;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Architectural technical hairline grid */
-.spec-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(248, 250, 252, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(248, 250, 252, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-/* Grounded directional solar amber hero glow */
-.hero-shafts {
+/* Soft daylight solar radial wash in hero */
+.daylight-hero-bg {
   background:
-    radial-gradient(60% 50% at 78% 20%, rgba(245, 158, 11, 0.16), transparent 62%),
-    radial-gradient(40% 35% at 18% 12%, rgba(251, 191, 36, 0.07), transparent 60%);
+    radial-gradient(55% 65% at 88% 12%, rgba(234, 179, 8, 0.14), transparent 62%),
+    radial-gradient(45% 55% at 10% 85%, rgba(10, 92, 54, 0.08), transparent 62%),
+    linear-gradient(180deg, #f6faf7 0%, #ffffff 100%);
 }
 
-/* Restrained dark cursor-spotlight surface */
-.spotlight-card {
+/* Forest emerald spotlight card for dark package band */
+.emerald-spotlight {
   position: relative;
   overflow: hidden;
   --mouse-x: 50%;
   --mouse-y: 50%;
 }
 
-.spotlight-card::before {
+.emerald-spotlight::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -71,96 +64,70 @@
   transition: opacity 0.25s ease;
   background: radial-gradient(
     320px circle at var(--mouse-x) var(--mouse-y),
-    rgba(245, 158, 11, 0.1),
-    rgba(245, 158, 11, 0.02) 45%,
+    rgba(234, 179, 8, 0.14),
+    rgba(16, 185, 129, 0.06) 45%,
     transparent 70%
   );
   z-index: 1;
 }
 
-.spotlight-card:hover::before {
+.emerald-spotlight:hover::before {
   opacity: 1;
 }
 
-@media (hover: none), (pointer: coarse) {
-  .spotlight-card::before {
-    display: none !important;
-  }
+/* One-shot scroll reveal */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Expanding horizontal photo accordion (desktop) -> vertical stack (mobile) */
-.photo-accordion {
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Expanding gallery accordion (desktop) -> vertical stack (mobile) */
+.company-accordion {
   display: flex;
   gap: 0.75rem;
   height: 410px;
 }
 
-.photo-accordion-item {
+.company-accordion-item {
   position: relative;
   flex: 1 1 0%;
   min-width: 0;
   overflow: hidden;
-  border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25rem;
+  border: 1px solid #d5e2da;
   transition: flex-grow 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
 
-.photo-accordion-item.is-expanded {
+.company-accordion-item.is-expanded {
   flex-grow: 3;
-  border-color: rgba(245, 158, 11, 0.55);
+  border-color: #0a5c36;
 }
 
 @media (max-width: 767px) {
-  .photo-accordion {
+  .company-accordion {
     flex-direction: column;
     height: auto;
   }
 
-  .photo-accordion-item,
-  .photo-accordion-item.is-expanded {
+  .company-accordion-item,
+  .company-accordion-item.is-expanded {
     flex: none;
-    height: 240px;
+    height: 230px;
   }
 }
 
-/* Solar bus animations */
-@keyframes busFlow {
-  0% {
-    stroke-dashoffset: 36;
+@media (hover: none), (pointer: coarse) {
+  .emerald-spotlight::before {
+    display: none !important;
   }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes terminalPing {
-  0% {
-    transform: scale(0.8);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-
-.animate-bus-flow {
-  animation: busFlow 0.85s linear infinite;
-}
-
-.animate-terminal-ping {
-  animation: terminalPing 0.7s ease-out forwards;
-}
-
-.circuit-standby {
-  outline: 1px dashed rgba(245, 158, 11, 0.35);
-  outline-offset: -1px;
-}
-
-.circuit-energizing {
-  outline: 1px solid rgba(245, 158, 11, 0.9);
-  outline-offset: -1px;
-  box-shadow: inset 0 0 28px rgba(245, 158, 11, 0.07);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -168,12 +135,13 @@
     scroll-behavior: auto;
   }
 
-  .animate-bus-flow,
-  .animate-terminal-ping {
-    animation: none !important;
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
-  .photo-accordion-item {
+  .company-accordion-item {
     transition: none !important;
   }
 }

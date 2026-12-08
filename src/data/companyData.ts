@@ -1,7 +1,9 @@
 import {
   ATS_CHANGEOVER_IMG,
+  HERO_SOLAR_IMG,
   HYBRID_SOLAR_IMG,
   INVERTER_BANK_IMG,
+  SMART_LIGHTING_IMG,
   SWITCHBOARD_IMG,
 } from "./bundledAssets";
 
@@ -11,9 +13,21 @@ export interface CompanyService {
   id: string;
   code: string;
   title: string;
+  shortTitle: string;
   tag: string;
+  image: string;
   summary: string;
   deliverables: string[];
+}
+
+export interface SystemPackage {
+  id: string;
+  tier: string;
+  rating: string;
+  idealFor: string;
+  featured?: boolean;
+  specs: string[];
+  powers: string[];
 }
 
 export interface CompanyProject {
@@ -81,22 +95,26 @@ export const COMPANY_METRICS = [
 export const SERVICES: CompanyService[] = [
   {
     id: "solar-power",
-    code: "SVC-01",
+    code: "01",
     title: "Solar Power Systems (Hybrid, Off-Grid & On-Grid)",
-    tag: "HYBRID · OFF-GRID · ON-GRID",
+    shortTitle: "Solar Power Systems",
+    tag: "Hybrid · Off-Grid · On-Grid",
+    image: HYBRID_SOLAR_IMG,
     summary:
       "Custom rooftop and ground-mount solar installations sized to cut daily generator spend while keeping homes and offices running quietly.",
     deliverables: [
-      "Measured site load audit, string sizing, and roof mounting",
+      "Measured site load audit, string sizing, and structural roof mounting",
       "Hybrid, off-grid, and on-grid configurations plus solar water pumps",
       "Class-II AC/DC surge protection, earthing, and handover testing",
     ],
   },
   {
     id: "inverter-battery",
-    code: "SVC-02",
+    code: "02",
     title: "Inverter & Battery Installations (Lithium & Tubular)",
-    tag: "LiFePO4 · TUBULAR BACKUP",
+    shortTitle: "Inverters & Batteries",
+    tag: "LiFePO4 · Tubular Backup",
+    image: INVERTER_BANK_IMG,
     summary:
       "Uninterrupted pure sine-wave backup systems paired with long-cycle LiFePO4 lithium or tubular battery banks and dedicated sub-circuits.",
     deliverables: [
@@ -107,9 +125,11 @@ export const SERVICES: CompanyService[] = [
   },
   {
     id: "wiring",
-    code: "SVC-03",
+    code: "03",
     title: "Residential & Commercial Wiring (Conduit & Surface)",
-    tag: "NEW BUILDS · RENOVATIONS",
+    shortTitle: "Building Wiring",
+    tag: "New Builds · Renovations",
+    image: SWITCHBOARD_IMG,
     summary:
       "Neat, code-compliant first-fix conduit and surface electrical installations for homes, offices, plazas, and estates.",
     deliverables: [
@@ -120,9 +140,11 @@ export const SERVICES: CompanyService[] = [
   },
   {
     id: "switchboards",
-    code: "SVC-04",
+    code: "04",
     title: "Switchboard Upgrades & Distribution Systems",
-    tag: "DB RETROFITS · PHASE BALANCING",
+    shortTitle: "Switchboard Upgrades",
+    tag: "DB Retrofits · Phase Balancing",
+    image: SWITCHBOARD_IMG,
     summary:
       "Modern multi-way distribution board retrofits with surge protective devices, RCBO protection, and three-phase load balancing.",
     deliverables: [
@@ -133,9 +155,11 @@ export const SERVICES: CompanyService[] = [
   },
   {
     id: "smart-lighting",
-    code: "SVC-05",
+    code: "05",
     title: "Smart Home Lighting & Remote-Control Systems",
-    tag: "AUTOMATION · SENSORS",
+    shortTitle: "Smart Lighting",
+    tag: "Automation · Sensors",
+    image: SMART_LIGHTING_IMG,
     summary:
       "Automated indoor and perimeter lighting with remote switches, motion sensors, dusk-to-dawn timers, and energy monitoring.",
     deliverables: [
@@ -146,9 +170,11 @@ export const SERVICES: CompanyService[] = [
   },
   {
     id: "repairs-diagnostics",
-    code: "SVC-06",
+    code: "06",
     title: "24/7 Electrical Repairs, Maintenance & Fault Diagnosis",
-    tag: "EMERGENCY RESPONSE",
+    shortTitle: "24/7 Repairs & Faults",
+    tag: "Emergency Response",
+    image: HERO_SOLAR_IMG,
     summary:
       "Rapid fault-finding for tripping breakers, inverter errors, earth leakage, phase failures, and urgent power restoration.",
     deliverables: [
@@ -159,9 +185,11 @@ export const SERVICES: CompanyService[] = [
   },
   {
     id: "generator-ats",
-    code: "SVC-07",
+    code: "07",
     title: "Generator Installation & Automatic Changeover (ATS)",
+    shortTitle: "Generator & ATS",
     tag: "5 kVA – 500 kVA ATS",
+    image: ATS_CHANGEOVER_IMG,
     summary:
       "Turnkey standby generator hookups and custom automatic transfer switch panels with phase-failure protection for zero manual switching.",
     deliverables: [
@@ -169,6 +197,34 @@ export const SERVICES: CompanyService[] = [
       "Adjustable start and cool-down timers integrated with hybrid solar",
       "Full-load transfer testing and Certificate of Compliance",
     ],
+  },
+];
+
+export const SYSTEM_PACKAGES: SystemPackage[] = [
+  {
+    id: "home-essential",
+    tier: "Residential Essential",
+    rating: "2.5 – 3.5 kVA",
+    idealFor: "Apartments, 2–3 bedroom flats, and remote-work setups",
+    specs: ["Pure Sine Hybrid Inverter", "2.5–5 kWh Lithium or Tubular Bank", "1.6–2.4 kWp Solar Array"],
+    powers: ["LED lighting & ceiling fans", "Smart TVs, routers & laptops", "Inverter fridge / freezer"],
+  },
+  {
+    id: "family-hybrid",
+    tier: "Whole-Home Hybrid",
+    rating: "5 – 10 kVA",
+    idealFor: "Duplexes, family homes, and small offices running AC",
+    featured: true,
+    specs: ["48V Hybrid MPPT Inverter", "5–15 kWh LiFePO4 Lithium Storage", "3.6–6.6 kWp Rooftop PV Array"],
+    powers: ["1–2 Inverter AC units", "Fridges, freezers & borehole pump", "All lighting, entertainment & Wi-Fi"],
+  },
+  {
+    id: "commercial-plant",
+    tier: "Commercial & Estate",
+    rating: "15 – 50+ kVA",
+    idealFor: "Clinics, offices, plazas, hotels, and mini-grids",
+    specs: ["3-Phase Hybrid / Parallel Inverters", "High-Capacity LiFePO4 Rack Banks", "5–500 kVA ATS & SPD Switchgear"],
+    powers: ["Full office workstations & servers", "Multi-zone HVAC & cold storage", "Seamless grid + solar + generator"],
   },
 ];
 
