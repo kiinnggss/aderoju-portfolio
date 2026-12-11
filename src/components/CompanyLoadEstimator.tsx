@@ -59,7 +59,7 @@ export function CompanyLoadEstimator() {
               <div key={item.id} className="py-3 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-[#0B1F16] truncate">{item.name}</p>
-                  <p className="font-mono text-[11px] text-[#5C7267]">{item.watts}W each</p>
+                  <p className="font-mono text-[11px] text-[#4A5F54]">{item.watts}W each</p>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
@@ -105,7 +105,7 @@ export function CompanyLoadEstimator() {
             aria-label="Backup hours needed"
             className="w-full accent-[#0A5C36] cursor-pointer"
           />
-          <div className="flex justify-between font-mono text-[10px] text-[#6B8075] mt-1">
+          <div className="flex justify-between font-mono text-[10px] text-[#4A5F54] mt-1">
             <span>4h Backup</span>
             <span>12h Overnight</span>
             <span>24h Full Autonomy</span>

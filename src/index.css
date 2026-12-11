@@ -26,6 +26,15 @@
     font-family: var(--font-display);
     letter-spacing: -0.025em;
   }
+
+  :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #0a5c36;
+    outline-offset: 2px;
+  }
+
+  .bg-\[\#062C1E\] :is(a, button, input, select, textarea):focus-visible {
+    outline-color: #facc15;
+  }
 }
 
 /* Subtle paper grain over daylight surfaces */

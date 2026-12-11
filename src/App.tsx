@@ -256,7 +256,7 @@ export default function App() {
                   Power Your Home &amp; Business Without Generator Noise.
                 </h1>
 
-                <p className="text-base sm:text-lg text-[#3D5549] leading-relaxed mb-8">
+                <p className="text-base sm:text-lg text-[#354B40] leading-relaxed max-w-[64ch] mb-8">
                   {COMPANY.name} engineers, installs, and maintains hybrid solar systems, lithium
                   and tubular inverter banks, switchboard upgrades, smart lighting, and 5–500 kVA
                   automatic changeover panels across {COMPANY.coverage}.
@@ -414,7 +414,7 @@ export default function App() {
                   <h3 className="text-2xl sm:text-3xl font-bold text-[#062C1E] mb-3">
                     {currentService.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-[#354B40] leading-relaxed mb-6">
+                  <p className="text-sm sm:text-base text-[#354B40] leading-relaxed max-w-[64ch] mb-6">
                     {currentService.summary}
                   </p>
 
@@ -628,15 +628,15 @@ export default function App() {
                     <div>
                       <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#E3ECE7] bg-[#F8FBF9] p-3 font-mono text-xs mb-4">
                         <div>
-                          <span className="block text-[10px] uppercase text-[#6B8075]">Inverter</span>
+                          <span className="block text-[10px] uppercase text-[#4A5F54]">Inverter</span>
                           <span className="font-semibold text-[#0B1F16]">{proj.inverterSpec}</span>
                         </div>
                         <div>
-                          <span className="block text-[10px] uppercase text-[#6B8075]">Storage</span>
+                          <span className="block text-[10px] uppercase text-[#4A5F54]">Storage</span>
                           <span className="font-semibold text-[#0B1F16]">{proj.storageSpec}</span>
                         </div>
                         <div>
-                          <span className="block text-[10px] uppercase text-[#6B8075]">Scope</span>
+                          <span className="block text-[10px] uppercase text-[#4A5F54]">Scope</span>
                           <span className="font-semibold text-[#0B1F16]">{proj.scopeSpec}</span>
                         </div>
                       </div>
@@ -708,7 +708,7 @@ export default function App() {
                 <h2 className="text-3xl sm:text-4xl font-bold text-[#062C1E] mb-4">
                   Built on real electrical engineering since 2018.
                 </h2>
-                <p className="text-sm sm:text-base text-[#354B40] leading-relaxed mb-6">
+                <p className="text-sm sm:text-base text-[#354B40] leading-relaxed max-w-[64ch] mb-6">
                   {COMPANY.originStory}
                 </p>
 
@@ -797,7 +797,7 @@ export default function App() {
                       />
                     </button>
                     {open && (
-                      <p className="mt-3 text-sm text-[#4C6257] leading-relaxed max-w-3xl">
+                      <p className="mt-3 text-sm text-[#354B40] leading-relaxed max-w-[64ch]">
                         {faq.answer}
                       </p>
                     )}
@@ -1028,7 +1028,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-emerald-200/75">
+          <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-emerald-100/90">
             <span>
               © {new Date().getFullYear()} {COMPANY.name}. All rights reserved.
             </span>
