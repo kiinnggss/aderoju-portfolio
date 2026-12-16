@@ -31,12 +31,7 @@ import {
   type ProjectCategory,
 } from "./data/companyData";
 import { HERO_SOLAR_IMG, INVERTER_BANK_IMG, PORTRAIT_IMG } from "./data/bundledAssets";
-import {
-  CompanyChrome,
-  CompanyPhotoAccordion,
-  EmeraldSpotlightCard,
-  Reveal,
-} from "./components/CompanyMotion";
+import { CompanyChrome, CompanyPhotoAccordion, Reveal } from "./components/CompanyMotion";
 import { CompanyLoadEstimator } from "./components/CompanyLoadEstimator";
 import { ProjectCaseModal } from "./components/ProjectCaseModal";
 
@@ -94,6 +89,15 @@ export default function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!legalModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLegalModal(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [legalModal]);
+
   const currentService = SERVICES[activeServiceIdx] ?? SERVICES[0];
   const filteredProjects =
     activeCategory === "All"
@@ -114,49 +118,49 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#0B1F16]">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F5] text-[#10231B]">
       <CompanyChrome />
 
-      {/* Top Emerald Utility Bar */}
-      <div className="bg-[#062C1E] text-emerald-100 text-[11px] font-mono">
+      {/* Deep Forest Slate Utility Bar */}
+      <div className="dark-band bg-[#08241A] text-white/85 text-xs">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-4">
             <a
               href={COMPANY.phoneHref}
-              className="inline-flex items-center gap-1.5 text-white hover:text-[#FACC15] transition"
+              className="inline-flex items-center gap-1.5 text-white hover:underline transition-colors duration-150 tabular-data"
             >
-              <PhoneCall className="h-3 w-3 text-[#FACC15]" />
-              <span>24/7 Emergency: {COMPANY.phoneDisplay}</span>
+              <PhoneCall className="h-3.5 w-3.5 text-[#F4B183]" />
+              <span>24/7 Fault Desk: {COMPANY.phoneDisplay}</span>
             </a>
-            <span className="hidden md:inline text-emerald-700">|</span>
-            <span className="hidden md:inline text-emerald-200/90">{COMPANY.coverage}</span>
+            <span className="hidden md:inline text-white/25">|</span>
+            <span className="hidden md:inline text-white/75">{COMPANY.coverage}</span>
           </div>
-          <span className="text-[#FACC15]">{COMPANY.rcNumber} · Est. {COMPANY.foundedYear}</span>
+          <span className="font-mono text-[11px] text-[#F4B183] tabular-data">
+            {COMPANY.rcNumber} · Est. {COMPANY.foundedYear}
+          </span>
         </div>
       </div>
 
-      {/* Shrinking White Frosted-Glass Sticky Navigation */}
+      {/* Shrinking Frosted Alabaster Navigation */}
       <header
-        className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+        className={`sticky top-0 z-50 border-b transition-all duration-200 ease-out ${
           isScrolled
-            ? "border-[#CFE0D6] bg-white/88 backdrop-blur-xl shadow-[0_8px_28px_rgba(6,44,30,0.08)]"
-            : "border-[#E3ECE7] bg-white"
+            ? "border-[#D4DCD4] bg-[#FAF9F5]/92 backdrop-blur-xl"
+            : "border-[#E4EAE4] bg-[#FAF9F5]"
         }`}
       >
         <div
-          className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-all duration-300 ${
-            isScrolled ? "min-h-[58px]" : "min-h-[72px]"
+          className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-all duration-200 ease-out ${
+            isScrolled ? "min-h-[58px]" : "min-h-[70px]"
           }`}
         >
           <a href="#top" className="flex items-center gap-2.5 shrink-0">
-            <div className="h-9 w-9 rounded-xl bg-[#0A5C36] text-[#FACC15] flex items-center justify-center shadow-sm">
-              <Sun className="h-5 w-5" />
-            </div>
+            <Sun className="h-5 w-5 text-[#C8501E]" />
             <div>
-              <span className="block font-display text-base sm:text-lg font-bold text-[#062C1E] leading-none">
+              <span className="block font-display text-base sm:text-lg font-bold text-[#08241A] leading-none">
                 {COMPANY.shortName}
               </span>
-              <span className="block font-mono text-[9.5px] uppercase tracking-widest text-[#0A5C36] mt-0.5">
+              <span className="block text-[11px] text-[#4C6257] mt-0.5 leading-none">
                 Systems LTD
               </span>
             </div>
@@ -169,13 +173,16 @@ export default function App() {
                 <a
                   key={item.href}
                   href={item.href}
-                  className={`relative py-1 text-sm font-medium transition ${
-                    active ? "text-[#0A5C36] font-semibold" : "text-[#3D5549] hover:text-[#062C1E]"
+                  data-label={item.label}
+                  className={`nav-stable relative py-1 text-sm transition-colors duration-150 ${
+                    active
+                      ? "text-[#08241A] font-bold"
+                      : "text-[#3C5248] font-medium hover:text-[#08241A] hover:underline"
                   }`}
                 >
                   {item.label}
                   <span
-                    className={`absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#0A5C36] transition-transform duration-200 origin-left ${
+                    className={`absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#C8501E] transition-transform duration-200 ease-out origin-left ${
                       active ? "scale-x-100" : "scale-x-0"
                     }`}
                   />
@@ -184,22 +191,22 @@ export default function App() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             <a
               href={COMPANY.whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-[#0A5C36] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#062C1E] transition shadow-sm"
+              className="press-cta trim-label hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-[#C8501E] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#AE4316]"
             >
-              <MessageCircle className="h-3.5 w-3.5 text-[#FACC15]" />
-              Chat on WhatsApp
+              <MessageCircle className="h-3.5 w-3.5" />
+              Book a site audit
             </a>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="lg:hidden rounded-xl border border-[#CFE0D6] p-2 text-[#062C1E] cursor-pointer"
+              className="lg:hidden rounded-lg border border-[#CBD4CC] p-2 text-[#08241A] cursor-pointer"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -208,21 +215,21 @@ export default function App() {
 
         <div
           aria-hidden="true"
-          className="absolute left-0 bottom-0 h-[2px] w-full origin-left bg-gradient-to-r from-[#0A5C36] via-[#10B981] to-[#EAB308] pointer-events-none"
+          className="absolute left-0 bottom-0 h-[2px] w-full origin-left bg-[#C8501E] pointer-events-none"
           style={{ transform: `scaleX(${scrollProgress.toFixed(4)})` }}
         />
 
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#E3ECE7] bg-white px-4 py-4 space-y-1.5 shadow-lg">
+          <div className="lg:hidden border-t border-[#E4EAE4] bg-[#FAF9F5] px-4 py-4 space-y-1">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`block rounded-xl px-3.5 py-2.5 text-sm font-medium ${
+                className={`block rounded-lg px-3.5 py-2.5 text-sm font-medium ${
                   activeSection === item.id
-                    ? "bg-[#EFF6F2] text-[#0A5C36]"
-                    : "text-[#1E352A] hover:bg-[#F6FAF7]"
+                    ? "bg-[#EFF2EC] text-[#08241A] font-semibold"
+                    : "text-[#1E352A] hover:bg-[#F2F4EE]"
                 }`}
               >
                 {item.label}
@@ -232,71 +239,69 @@ export default function App() {
               href={COMPANY.whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#0A5C36] px-4 py-3 text-sm font-semibold text-white"
+              className="press-cta trim-label mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#C8501E] px-4 py-3 text-sm font-semibold text-white"
             >
-              <MessageCircle className="h-4 w-4 text-[#FACC15]" />
-              Chat on WhatsApp
+              <MessageCircle className="h-4 w-4" />
+              Book a site audit
             </a>
           </div>
         )}
       </header>
 
       <main className="flex-1">
-        {/* Daylight Architectural Split Hero (Single H1) */}
-        <section id="top" className="daylight-hero-bg border-b border-[#E3ECE7]">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-18 lg:pb-22">
+        {/* Architectural Split Hero */}
+        <section id="top" className="blueprint-dots-bg border-b border-[#E0E6E0]">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-16 lg:pb-20">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-6">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#BFE0CD] bg-[#ECF7F0] px-3.5 py-1.5 text-xs font-semibold text-[#0A5C36] mb-6">
-                  <span className="h-2 w-2 rounded-full bg-[#0A5C36]" />
-                  Trusted Solar &amp; Electrical Engineers Since {COMPANY.foundedYear}
-                </div>
-
-                <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-bold text-[#062C1E] leading-[1.04] mb-5">
-                  Power Your Home &amp; Business Without Generator Noise.
+                <h1
+                  className="font-bold text-[#08241A] leading-[1.03] mb-5"
+                  style={{ fontSize: "clamp(2.25rem, 4.6vw, 3.65rem)" }}
+                >
+                  Power your home and business without generator noise
                 </h1>
 
                 <p className="text-base sm:text-lg text-[#354B40] leading-relaxed max-w-[64ch] mb-8">
                   {COMPANY.name} engineers, installs, and maintains hybrid solar systems, lithium
-                  and tubular inverter banks, switchboard upgrades, smart lighting, and 5–500 kVA
+                  and tubular inverter banks, switchboard upgrades, smart lighting, and 5-500 kVA
                   automatic changeover panels across {COMPANY.coverage}.
                 </p>
 
-                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 mb-9">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 mb-9">
                   <a
                     href={COMPANY.whatsappUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A5C36] px-6 py-3.5 text-sm font-semibold text-white shadow-md hover:bg-[#062C1E] transition"
+                    className="press-cta trim-label inline-flex items-center justify-center gap-2 rounded-xl bg-[#C8501E] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#AE4316]"
                   >
-                    <MessageCircle className="h-4 w-4 text-[#FACC15]" />
-                    Book a Site Audit on WhatsApp
+                    <MessageCircle className="h-4 w-4" />
+                    Book a site audit on WhatsApp
                   </a>
                   <a
                     href="#calculator"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#062C1E]/20 bg-white px-5 py-3.5 text-sm font-semibold text-[#062C1E] hover:border-[#0A5C36] hover:bg-[#F6FAF7] transition"
+                    className="inline-flex items-center justify-center gap-1.5 px-2 py-2.5 text-sm font-semibold text-[#08241A] hover:text-[#C8501E] hover:underline transition-colors duration-150"
                   >
-                    Calculate Your System Size
-                    <ArrowRight className="h-4 w-4 text-[#0A5C36]" />
+                    Calculate your kVA size
+                    <ArrowRight className="h-4 w-4" />
                   </a>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[#DCE8E1]">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 pt-6 border-t border-[#D6DFD6]">
                   {COMPANY_METRICS.map((m) => (
                     <div key={m.label}>
-                      <p className="font-display text-xl sm:text-2xl font-bold text-[#062C1E]">
+                      <p className="font-display text-xl sm:text-2xl font-bold text-[#08241A] tabular-data">
                         {m.value}
                       </p>
-                      <p className="text-xs text-[#4C6257] mt-0.5 leading-snug">{m.label}</p>
+                      <p className="text-xs text-[#4C6257] mt-1 leading-snug">{m.label}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Asymmetric Dual-Photo Collage */}
+              {/* Dual-Photo Field Proof */}
               <div className="lg:col-span-6">
                 <div className="relative mx-auto max-w-[440px] lg:max-w-none">
-                  <div className="rounded-3xl overflow-hidden border border-[#CFE0D6] bg-[#062C1E] shadow-[0_24px_60px_rgba(6,44,30,0.16)]">
+                  <div className="rounded-2xl overflow-hidden border border-[#CBD4CC] bg-[#08241A]">
                     <img
                       src={HERO_SOLAR_IMG}
                       alt="Rooftop solar panel installation by Aderoju Energy Systems LTD"
@@ -307,8 +312,7 @@ export default function App() {
                     />
                   </div>
 
-                  {/* Inset real inverter wall photo (desktop & tablet) */}
-                  <div className="hidden sm:block absolute -bottom-7 -left-6 w-44 rounded-2xl overflow-hidden border-4 border-white shadow-xl bg-[#062C1E]">
+                  <div className="hidden sm:block absolute -bottom-7 -left-6 w-44 rounded-xl overflow-hidden border-4 border-[#FAF9F5] bg-[#08241A]">
                     <img
                       src={INVERTER_BANK_IMG}
                       alt="Inverter and lithium battery wall installation"
@@ -319,16 +323,11 @@ export default function App() {
                     />
                   </div>
 
-                  {/* Floating 24/7 response badge */}
-                  <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:right-5 rounded-2xl border border-[#CFE0D6] bg-white px-4 py-3 shadow-lg flex items-center gap-3">
-                    <div className="h-9 w-9 rounded-xl bg-[#FEF9C3] text-[#854D0E] flex items-center justify-center shrink-0">
-                      <Clock className="h-4 w-4" />
-                    </div>
+                  <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:right-5 rounded-xl border border-[#CBD4CC] bg-[#FAF9F5] px-4 py-3 flex items-center gap-3">
+                    <Clock className="h-4 w-4 text-[#C8501E] shrink-0" />
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#0A5C36] font-semibold">
-                        24/7 Fault Desk
-                      </p>
-                      <p className="text-xs font-bold text-[#062C1E]">{COMPANY.officeAddress}</p>
+                      <p className="text-xs font-semibold text-[#08241A]">24/7 Fault Desk</p>
+                      <p className="text-xs text-[#4C6257]">{COMPANY.officeAddress}</p>
                     </div>
                   </div>
                 </div>
@@ -338,26 +337,22 @@ export default function App() {
         </section>
 
         {/* Interactive 7-Service Tabbed Directory */}
-        <section id="services" className="py-16 sm:py-22 bg-white">
+        <section id="services" className="py-16 sm:py-22 bg-[#FAF9F5]">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="max-w-2xl mb-10">
-                <p className="font-mono text-xs uppercase tracking-widest text-[#0A5C36] font-semibold mb-2">
-                  Our Services
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-[#062C1E] mb-3">
-                  Complete solar &amp; electrical engineering for homes and commercial facilities.
+                <h2
+                  className="font-bold text-[#08241A] leading-tight"
+                  style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)" }}
+                >
+                  Complete solar and electrical engineering for homes and commercial sites
                 </h2>
-                <p className="text-[#4C6257] text-sm sm:text-base">
-                  Select any service below to inspect our scope of work, real field photography, and
-                  direct booking link.
-                </p>
               </div>
             </Reveal>
 
-            <div className="grid lg:grid-cols-12 gap-6 items-start">
-              {/* Left Service Selector */}
-              <div className="lg:col-span-5 flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0">
+            <div className="grid lg:grid-cols-12 gap-8 items-start">
+              {/* Left Service Selector (Clean Hairline List) */}
+              <div className="lg:col-span-5 flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0 lg:border-t lg:border-[#DCE3DC]">
                 {SERVICES.map((svc, idx) => {
                   const Icon = SERVICE_ICONS[idx % SERVICE_ICONS.length];
                   const active = idx === activeServiceIdx;
@@ -366,28 +361,26 @@ export default function App() {
                       key={svc.id}
                       type="button"
                       onClick={() => setActiveServiceIdx(idx)}
-                      className={`shrink-0 lg:shrink text-left rounded-2xl border px-4 py-3.5 transition cursor-pointer flex items-center gap-3 ${
+                      className={`shrink-0 lg:shrink text-left px-4 py-3.5 transition-colors duration-150 cursor-pointer flex items-center gap-3 border rounded-xl lg:rounded-none lg:border-x-0 lg:border-t-0 lg:border-b ${
                         active
-                          ? "border-[#0A5C36] bg-[#062C1E] text-white shadow-md"
-                          : "border-[#DCE8E1] bg-[#F8FBF9] text-[#1E352A] hover:border-[#0A5C36]/50"
+                          ? "border-[#08241A] bg-[#08241A] text-white lg:rounded-lg lg:border-b-transparent"
+                          : "border-[#DCE3DC] bg-transparent text-[#1E352A] hover:bg-[#F2F3EC]"
                       }`}
                     >
-                      <div
-                        className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 ${
-                          active ? "bg-[#FACC15] text-[#062C1E]" : "bg-[#E6F4EC] text-[#0A5C36]"
+                      <Icon
+                        className={`h-4 w-4 shrink-0 ${
+                          active ? "text-[#F4B183]" : "text-[#C8501E]"
                         }`}
-                      >
-                        <Icon className="h-4 w-4" />
-                      </div>
+                      />
                       <div className="min-w-0">
+                        <p className="text-sm font-bold truncate">{svc.shortTitle}</p>
                         <p
-                          className={`font-mono text-[10px] uppercase tracking-wider ${
-                            active ? "text-[#FACC15]" : "text-[#5C7267]"
+                          className={`text-xs truncate ${
+                            active ? "text-white/75" : "text-[#4C6257]"
                           }`}
                         >
-                          {svc.code} · {svc.tag}
+                          {svc.tag}
                         </p>
-                        <p className="text-sm font-bold truncate">{svc.shortTitle}</p>
                       </div>
                     </button>
                   );
@@ -395,8 +388,8 @@ export default function App() {
               </div>
 
               {/* Right Active Service Feature Panel */}
-              <div className="lg:col-span-7 rounded-3xl border border-[#CFE0D6] bg-[#F6FAF7] overflow-hidden shadow-sm">
-                <div className="aspect-[16/10] sm:aspect-[16/9] bg-[#062C1E] overflow-hidden relative">
+              <div className="lg:col-span-7 border border-[#D4DCD4] rounded-2xl bg-white overflow-hidden">
+                <div className="aspect-[16/10] sm:aspect-[16/9] bg-[#08241A] overflow-hidden relative">
                   <img
                     src={currentService.image}
                     alt={currentService.title}
@@ -405,13 +398,13 @@ export default function App() {
                     fetchPriority="high"
                     className="h-full w-full object-cover object-center"
                   />
-                  <span className="absolute top-4 left-4 rounded-full bg-[#062C1E]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#FACC15]">
+                  <span className="trim-label absolute top-4 left-4 rounded-lg bg-[#08241A]/90 px-3 py-1.5 font-mono text-[11px] text-[#F4B183]">
                     {currentService.tag}
                   </span>
                 </div>
 
                 <div className="p-6 sm:p-8">
-                  <h3 className="text-2xl sm:text-3xl font-bold text-[#062C1E] mb-3">
+                  <h3 className="text-2xl sm:text-3xl font-bold text-[#08241A] mb-3">
                     {currentService.title}
                   </h3>
                   <p className="text-sm sm:text-base text-[#354B40] leading-relaxed max-w-[64ch] mb-6">
@@ -421,7 +414,7 @@ export default function App() {
                   <ul className="space-y-2.5 mb-7">
                     {currentService.deliverables.map((item) => (
                       <li key={item} className="flex items-start gap-2.5 text-sm text-[#1E352A]">
-                        <CheckCircle2 className="h-4 w-4 text-[#0A5C36] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-4 w-4 text-[#C8501E] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -433,10 +426,10 @@ export default function App() {
                     )}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A5C36] px-5 py-3 text-sm font-semibold text-white hover:bg-[#062C1E] transition"
+                    className="press-cta trim-label inline-flex items-center justify-center gap-2 rounded-xl bg-[#C8501E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#AE4316]"
                   >
-                    <MessageCircle className="h-4 w-4 text-[#FACC15]" />
-                    Request Quote for {currentService.shortTitle}
+                    <MessageCircle className="h-4 w-4" />
+                    Request quote for {currentService.shortTitle}
                   </a>
                 </div>
               </div>
@@ -444,122 +437,110 @@ export default function App() {
           </div>
         </section>
 
-        {/* Deep Forest Emerald Turnkey Packages Band */}
-        <section id="packages" className="py-16 sm:py-22 bg-[#062C1E] text-white">
+        {/* Deep Forest Slate Turnkey Packages Band */}
+        <section id="packages" className="dark-band py-16 sm:py-22 bg-[#08241A] text-white">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-                <div className="max-w-2xl">
-                  <p className="font-mono text-xs uppercase tracking-widest text-[#FACC15] mb-2">
-                    Turnkey System Tiers
-                  </p>
-                  <h2 className="text-3xl sm:text-4xl font-bold text-white">
-                    Popular solar &amp; inverter configurations we deploy every week.
-                  </h2>
-                </div>
-                <p className="text-xs sm:text-sm text-emerald-200/85 max-w-sm">
-                  Every installation is customized after a physical load audit so you never under-size
-                  or overpay.
+                <h2
+                  className="font-bold text-white max-w-2xl leading-tight"
+                  style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)" }}
+                >
+                  Popular solar and inverter configurations we deploy every week
+                </h2>
+                <p className="text-sm text-white/75 max-w-sm">
+                  Every system is adjusted after a physical load audit so you never under-size or
+                  overpay.
                 </p>
               </div>
             </Reveal>
 
             <div className="grid md:grid-cols-3 gap-6">
               {SYSTEM_PACKAGES.map((pkg) => (
-                <EmeraldSpotlightCard
+                <div
                   key={pkg.id}
-                  className={`rounded-3xl p-6 sm:p-7 border transition ${
-                    pkg.featured
-                      ? "border-[#FACC15]/70 bg-[#0A3D2A] shadow-2xl"
-                      : "border-white/12 bg-white/[0.04]"
+                  className={`rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200 ${
+                    pkg.featured ? "dark-surface-card-featured" : "dark-surface-card"
                   }`}
                 >
-                  <div className="flex flex-col justify-between h-full">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#FACC15]">
-                          {pkg.tier}
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-xs font-semibold text-[#F4B183]">{pkg.tier}</span>
+                      {pkg.featured && (
+                        <span className="trim-label rounded-md bg-[#C8501E] px-2.5 py-1 text-[11px] font-semibold text-white">
+                          Most popular
                         </span>
-                        {pkg.featured && (
-                          <span className="rounded-full bg-[#FACC15] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#062C1E]">
-                            Most Popular
-                          </span>
-                        )}
+                      )}
+                    </div>
+                    <p className="font-mono text-3xl sm:text-4xl font-semibold text-white mb-2 tabular-data">
+                      {pkg.rating}
+                    </p>
+                    <p className="text-sm text-white/75 mb-6">{pkg.idealFor}</p>
+
+                    <div className="space-y-4 pt-5 border-t border-white/12 mb-7">
+                      <div>
+                        <p className="text-xs font-semibold text-white/65 mb-2">
+                          Typical architecture
+                        </p>
+                        <ul className="space-y-1.5 text-sm text-white/95">
+                          {pkg.specs.map((s) => (
+                            <li key={s} className="flex items-start gap-2">
+                              <Zap className="h-3.5 w-3.5 text-[#F4B183] shrink-0 mt-1" />
+                              <span>{s}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <p className="font-display text-3xl sm:text-4xl font-bold text-white mb-2">
-                        {pkg.rating}
-                      </p>
-                      <p className="text-xs sm:text-sm text-emerald-100/80 mb-6">{pkg.idealFor}</p>
 
-                      <div className="space-y-4 pt-5 border-t border-white/12 mb-7">
-                        <div>
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-emerald-300 mb-2">
-                            Typical Architecture
-                          </p>
-                          <ul className="space-y-1.5 text-xs sm:text-sm text-white/95">
-                            {pkg.specs.map((s) => (
-                              <li key={s} className="flex items-start gap-2">
-                                <Zap className="h-3.5 w-3.5 text-[#FACC15] shrink-0 mt-0.5" />
-                                <span>{s}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div>
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-emerald-300 mb-2">
-                            Comfortably Powers
-                          </p>
-                          <ul className="space-y-1.5 text-xs sm:text-sm text-emerald-100/85">
-                            {pkg.powers.map((p) => (
-                              <li key={p} className="flex items-start gap-2">
-                                <CheckCircle2 className="h-3.5 w-3.5 text-[#4ADE80] shrink-0 mt-0.5" />
-                                <span>{p}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                      <div>
+                        <p className="text-xs font-semibold text-white/65 mb-2">
+                          Comfortably powers
+                        </p>
+                        <ul className="space-y-1.5 text-sm text-white/80">
+                          {pkg.powers.map((p) => (
+                            <li key={p} className="flex items-start gap-2">
+                              <CheckCircle2 className="h-3.5 w-3.5 text-[#F4B183] shrink-0 mt-1" />
+                              <span>{p}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
-
-                    <a
-                      href={`https://wa.me/${COMPANY.whatsappNumber}?text=${encodeURIComponent(
-                        `Hello ${COMPANY.name}, I am interested in your ${pkg.tier} (${pkg.rating}) solar/inverter package. Please share pricing and audit availability.`
-                      )}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={`w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition ${
-                        pkg.featured
-                          ? "bg-[#FACC15] text-[#062C1E] hover:bg-[#FDE047]"
-                          : "border border-white/20 bg-white/10 text-white hover:bg-white/20"
-                      }`}
-                    >
-                      <MessageCircle className="h-4 w-4" />
-                      Request {pkg.rating} Quote
-                    </a>
                   </div>
-                </EmeraldSpotlightCard>
+
+                  <a
+                    href={`https://wa.me/${COMPANY.whatsappNumber}?text=${encodeURIComponent(
+                      `Hello ${COMPANY.name}, I am interested in your ${pkg.tier} (${pkg.rating}) solar/inverter package. Please share pricing and audit availability.`
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`press-cta trim-label w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold ${
+                      pkg.featured
+                        ? "bg-[#C8501E] text-white hover:bg-[#AE4316]"
+                        : "border border-white/20 bg-white/8 text-white hover:bg-white/15"
+                    }`}
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Request {pkg.rating} quote
+                  </a>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
         {/* Real Site Gallery & Completed Projects */}
-        <section id="projects" className="py-16 sm:py-22 bg-[#F6FAF7] border-y border-[#E3ECE7]">
+        <section id="projects" className="py-16 sm:py-22 bg-[#F3F1EA] border-y border-[#DFDDD4]">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-                <div className="max-w-2xl">
-                  <p className="font-mono text-xs uppercase tracking-widest text-[#0A5C36] font-semibold mb-2">
-                    Verified Installations
-                  </p>
-                  <h2 className="text-3xl sm:text-4xl font-bold text-[#062C1E]">
-                    Real work delivered across Ibadan, Lagos &amp; Southwest Nigeria.
-                  </h2>
-                </div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#5C7267]">
-                  Hover to expand · Tap any frame to zoom
-                </p>
+                <h2
+                  className="font-bold text-[#08241A] max-w-2xl leading-tight"
+                  style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)" }}
+                >
+                  Verified installations across Ibadan, Lagos, and Southwest Nigeria
+                </h2>
+                <p className="text-xs text-[#4C6257]">Hover to expand · Tap any frame to inspect</p>
               </div>
             </Reveal>
 
@@ -568,17 +549,18 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
-              <h3 className="text-2xl font-bold text-[#062C1E]">Commissioned Case Studies</h3>
+              <h3 className="text-2xl font-bold text-[#08241A]">Commissioned case studies</h3>
               <div className="flex flex-wrap gap-2">
                 {PROJECT_CATEGORIES.map((cat) => (
                   <button
                     key={cat}
                     type="button"
+                    data-label={cat}
                     onClick={() => setActiveCategory(cat)}
-                    className={`rounded-xl px-3.5 py-2 font-mono text-xs transition cursor-pointer ${
+                    className={`nav-stable trim-label rounded-lg px-3.5 py-2 text-xs transition-colors duration-150 cursor-pointer ${
                       activeCategory === cat
-                        ? "bg-[#062C1E] text-white font-semibold"
-                        : "border border-[#CFE0D6] bg-white text-[#354B40] hover:border-[#0A5C36]"
+                        ? "bg-[#08241A] text-white font-bold"
+                        : "border border-[#CBD4CC] bg-white text-[#354B40] font-medium hover:border-[#08241A]"
                     }`}
                   >
                     {cat}
@@ -592,56 +574,60 @@ export default function App() {
                 <article
                   key={proj.slug}
                   onClick={() => setSelectedProject(proj)}
-                  className="group cursor-pointer rounded-2xl border border-[#D4E2DA] bg-white overflow-hidden hover:border-[#0A5C36] hover:shadow-lg transition flex flex-col"
+                  className="group cursor-pointer rounded-2xl border border-[#D4DCD4] bg-white overflow-hidden hover:border-[#08241A] transition-colors duration-200 flex flex-col"
                 >
-                  <div className="aspect-[4/4] sm:aspect-[4/3] bg-[#062C1E] overflow-hidden relative">
+                  <div className="aspect-[4/4] sm:aspect-[4/3] bg-[#08241A] overflow-hidden relative">
                     <img
                       src={proj.image}
                       alt={proj.title}
                       loading="eager"
                       decoding="sync"
                       fetchPriority="high"
-                      className="h-full w-full object-cover object-center group-hover:scale-[1.025] transition duration-500"
+                      className="h-full w-full object-cover object-center group-hover:scale-[1.025] transition-transform duration-300 ease-out"
                     />
-                    <span className="absolute top-3 left-3 rounded-full bg-[#062C1E]/90 px-3 py-1 font-mono text-[10px] uppercase text-[#FACC15]">
+                    <span className="trim-label absolute top-3 left-3 rounded-lg bg-[#08241A]/90 px-3 py-1 font-mono text-[11px] text-[#F4B183] tabular-data">
                       {proj.category} · {proj.year}
                     </span>
                   </div>
 
                   <div className="p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#5C7267] mb-2">
-                        <span className="inline-flex items-center gap-1 font-mono">
-                          <MapPin className="h-3.5 w-3.5 text-[#0A5C36]" />
+                      <div className="flex items-center justify-between gap-2 text-xs text-[#4C6257] mb-2">
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin className="h-3.5 w-3.5 text-[#C8501E]" />
                           {proj.location}
                         </span>
-                        <span className="font-mono font-semibold text-[#0A5C36]">
+                        <span className="font-mono font-semibold text-[#08241A] tabular-data">
                           {proj.outcome}
                         </span>
                       </div>
-                      <h4 className="text-xl font-bold text-[#062C1E] group-hover:text-[#0A5C36] transition mb-2">
+                      <h4 className="card-title-clamp text-xl font-bold text-[#08241A] group-hover:text-[#C8501E] transition-colors duration-150 mb-2">
                         {proj.title}
                       </h4>
-                      <p className="text-sm text-[#4C6257] mb-5">{proj.summary}</p>
+                      <p className="narrow-copy text-sm text-[#4C6257] mb-5">{proj.summary}</p>
                     </div>
 
                     <div>
-                      <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#E3ECE7] bg-[#F8FBF9] p-3 font-mono text-xs mb-4">
+                      <div className="grid grid-cols-3 gap-3 py-3 border-y border-[#E6ECE6] font-mono text-xs mb-4 tabular-data">
                         <div>
-                          <span className="block text-[10px] uppercase text-[#4A5F54]">Inverter</span>
-                          <span className="font-semibold text-[#0B1F16]">{proj.inverterSpec}</span>
+                          <span className="block text-[10px] text-[#4C6257] font-sans">
+                            Inverter
+                          </span>
+                          <span className="font-semibold text-[#10231B]">{proj.inverterSpec}</span>
                         </div>
                         <div>
-                          <span className="block text-[10px] uppercase text-[#4A5F54]">Storage</span>
-                          <span className="font-semibold text-[#0B1F16]">{proj.storageSpec}</span>
+                          <span className="block text-[10px] text-[#4C6257] font-sans">
+                            Storage
+                          </span>
+                          <span className="font-semibold text-[#10231B]">{proj.storageSpec}</span>
                         </div>
                         <div>
-                          <span className="block text-[10px] uppercase text-[#4A5F54]">Scope</span>
-                          <span className="font-semibold text-[#0B1F16]">{proj.scopeSpec}</span>
+                          <span className="block text-[10px] text-[#4C6257] font-sans">Scope</span>
+                          <span className="font-semibold text-[#10231B]">{proj.scopeSpec}</span>
                         </div>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A5C36]">
-                        View commissioning log
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C8501E]">
+                        Inspect commissioning log
                         <ArrowRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
@@ -653,17 +639,17 @@ export default function App() {
         </section>
 
         {/* Interactive Load Calculator */}
-        <section id="calculator" className="py-16 sm:py-22 bg-white">
+        <section id="calculator" className="py-16 sm:py-22 bg-[#FAF9F5]">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="max-w-2xl mb-10">
-                <p className="font-mono text-xs uppercase tracking-widest text-[#0A5C36] font-semibold mb-2">
-                  Free Solar &amp; Inverter Calculator
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-[#062C1E] mb-3">
-                  Estimate your required kVA and battery bank in 30 seconds.
+                <h2
+                  className="font-bold text-[#08241A] leading-tight mb-3"
+                  style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)" }}
+                >
+                  Estimate your required kVA and battery bank in 30 seconds
                 </h2>
-                <p className="text-sm sm:text-base text-[#4C6257]">
+                <p className="text-sm sm:text-base text-[#4C6257] max-w-[64ch]">
                   Select your appliances and backup hours to see a practical recommendation, then
                   send the summary directly to our team on WhatsApp for pricing.
                 </p>
@@ -674,61 +660,59 @@ export default function App() {
         </section>
 
         {/* About Founder & 4-Step Workflow */}
-        <section id="about" className="py-16 sm:py-22 bg-[#F3F7F4] border-y border-[#E3ECE7]">
+        <section id="about" className="py-16 sm:py-22 bg-[#F3F1EA] border-y border-[#DFDDD4]">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-16">
               <div className="lg:col-span-5">
-                <div className="relative mx-auto max-w-[330px] sm:max-w-sm lg:max-w-none rounded-3xl overflow-hidden border border-[#CFE0D6] bg-white p-2 shadow-md">
+                <div className="relative mx-auto max-w-[330px] sm:max-w-sm lg:max-w-none rounded-2xl overflow-hidden border border-[#CBD4CC] bg-white p-2">
                   <img
                     src={PORTRAIT_IMG}
                     alt={`${COMPANY.founderName}, ${COMPANY.founderTitle} of ${COMPANY.name}`}
                     loading="eager"
                     decoding="sync"
                     fetchPriority="high"
-                    className="w-full aspect-[4/5] object-cover object-top rounded-2xl"
+                    className="w-full aspect-[4/5] object-cover object-top rounded-xl"
                   />
                   <div className="p-3.5 flex items-center justify-between gap-2">
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#0A5C36] font-semibold">
-                        {COMPANY.founderTitle}
-                      </p>
-                      <p className="text-sm font-bold text-[#062C1E]">{COMPANY.founderName}</p>
+                      <p className="text-xs font-medium text-[#C8501E]">{COMPANY.founderTitle}</p>
+                      <p className="text-sm font-bold text-[#08241A]">{COMPANY.founderName}</p>
                     </div>
-                    <span className="rounded-full bg-[#ECF7F0] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#0A5C36]">
-                      EST. {COMPANY.foundedYear}
+                    <span className="font-mono text-xs font-semibold text-[#4C6257] tabular-data">
+                      Est. {COMPANY.foundedYear}
                     </span>
                   </div>
                 </div>
               </div>
 
               <div className="lg:col-span-7">
-                <p className="font-mono text-xs uppercase tracking-widest text-[#0A5C36] font-semibold mb-2">
-                  About {COMPANY.name}
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-[#062C1E] mb-4">
-                  Built on real electrical engineering since 2018.
+                <h2
+                  className="font-bold text-[#08241A] leading-tight mb-4"
+                  style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)" }}
+                >
+                  Built on real electrical engineering since 2018
                 </h2>
-                <p className="text-sm sm:text-base text-[#354B40] leading-relaxed max-w-[64ch] mb-6">
+                <p className="text-sm sm:text-base text-[#354B40] leading-relaxed max-w-[64ch] mb-8">
                   {COMPANY.originStory}
                 </p>
 
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="rounded-2xl border border-[#D4E2DA] bg-white p-5">
-                    <ShieldCheck className="h-5 w-5 text-[#0A5C36] mb-2.5" />
-                    <h3 className="text-base font-bold text-[#062C1E] mb-1">
-                      Licensed &amp; Certified Team
+                <div className="grid sm:grid-cols-2 gap-6 pt-6 border-t border-[#D6DFD6]">
+                  <div>
+                    <ShieldCheck className="h-5 w-5 text-[#C8501E] mb-2" />
+                    <h3 className="text-base font-bold text-[#08241A] mb-1">
+                      Licensed and certified team
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#4C6257]">
+                    <p className="text-sm text-[#4C6257] leading-relaxed">
                       Every installation follows safe earthing, surge protection, and thermal cable
                       sizing standards.
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-[#D4E2DA] bg-white p-5">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A5C36] mb-2.5" />
-                    <h3 className="text-base font-bold text-[#062C1E] mb-1">
-                      Warranty &amp; Aftercare
+                  <div>
+                    <CheckCircle2 className="h-5 w-5 text-[#C8501E] mb-2" />
+                    <h3 className="text-base font-bold text-[#08241A] mb-1">
+                      Warranty and aftercare
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#4C6257]">
+                    <p className="text-sm text-[#4C6257] leading-relaxed">
                       Backed by genuine hardware warranties, handover testing, and 24/7 fault
                       response.
                     </p>
@@ -737,24 +721,18 @@ export default function App() {
               </div>
             </div>
 
-            <div className="pt-12 border-t border-[#D4E2DA]">
-              <p className="font-mono text-xs uppercase tracking-widest text-[#0A5C36] font-semibold mb-2">
-                How We Work
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#062C1E] mb-8">
-                Four clear steps from site audit to clean handover.
+            <div className="pt-12 border-t border-[#D6DFD6]">
+              <h2
+                className="font-bold text-[#08241A] leading-tight mb-8"
+                style={{ fontSize: "clamp(1.5rem, 2.8vw, 2.1rem)" }}
+              >
+                Four steps from site audit to clean handover
               </h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {PROCESS_STEPS.map((step) => (
-                  <div
-                    key={step.number}
-                    className="rounded-2xl border border-[#D4E2DA] bg-white p-5"
-                  >
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#ECF7F0] font-mono text-xs font-bold text-[#0A5C36] mb-3">
-                      {step.number}
-                    </span>
-                    <h3 className="text-lg font-bold text-[#062C1E] mb-1.5">{step.title}</h3>
-                    <p className="text-xs sm:text-sm text-[#4C6257] leading-relaxed">
+                  <div key={step.number} className="border-t-2 border-[#08241A] pt-4">
+                    <h3 className="text-lg font-bold text-[#08241A] mb-2">{step.title}</h3>
+                    <p className="narrow-copy text-sm text-[#4C6257] leading-relaxed">
                       {step.summary}
                     </p>
                   </div>
@@ -765,18 +743,18 @@ export default function App() {
         </section>
 
         {/* FAQ & Direct Contact */}
-        <section id="faq" className="py-16 sm:py-22 bg-white">
+        <section id="faq" className="py-16 sm:py-22 bg-[#FAF9F5]">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-10">
-              <p className="font-mono text-xs uppercase tracking-widest text-[#0A5C36] font-semibold mb-2">
-                Frequently Asked Questions
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#062C1E]">
-                Clear answers before we visit your site.
+              <h2
+                className="font-bold text-[#08241A] leading-tight"
+                style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)" }}
+              >
+                Clear answers before we visit your site
               </h2>
             </div>
 
-            <div className="divide-y divide-[#E3ECE7] border-y border-[#E3ECE7] mb-16">
+            <div className="divide-y divide-[#DFE6DF] border-y border-[#DFE6DF] mb-16">
               {FAQS.map((faq, idx) => {
                 const open = openFaqIdx === idx;
                 return (
@@ -787,11 +765,11 @@ export default function App() {
                       aria-expanded={open}
                       className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
                     >
-                      <span className="text-base sm:text-lg font-semibold text-[#062C1E]">
+                      <span className="text-base sm:text-lg font-semibold text-[#08241A]">
                         {faq.question}
                       </span>
                       <ChevronDown
-                        className={`h-5 w-5 text-[#0A5C36] shrink-0 transition-transform duration-200 ${
+                        className={`h-5 w-5 text-[#C8501E] shrink-0 transition-transform duration-200 ease-out ${
                           open ? "rotate-180" : ""
                         }`}
                       />
@@ -807,14 +785,11 @@ export default function App() {
             </div>
 
             <div id="contact" className="grid lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-5 rounded-3xl bg-[#062C1E] text-white p-6 sm:p-8 space-y-5">
-                <p className="font-mono text-xs uppercase tracking-widest text-[#FACC15]">
-                  Contact &amp; 24/7 Emergency Desk
-                </p>
+              <div className="dark-band lg:col-span-5 rounded-2xl bg-[#08241A] text-white p-6 sm:p-8 space-y-5 border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
                 <h2 className="text-3xl font-bold text-white leading-tight">
-                  Talk directly with our engineering desk.
+                  Talk directly with our engineering desk
                 </h2>
-                <p className="text-sm text-emerald-100/85 leading-relaxed">
+                <p className="text-sm text-white/80 leading-relaxed max-w-[60ch]">
                   Reach us for site audits, commercial proposals, solar upgrades, or urgent
                   electrical fault diagnosis across {COMPANY.coverage}.
                 </p>
@@ -822,24 +797,24 @@ export default function App() {
                 <div className="space-y-3 pt-2">
                   <a
                     href={COMPANY.phoneHref}
-                    className="flex items-center gap-3 rounded-xl bg-white/10 border border-white/15 p-3.5 hover:bg-white/15 transition"
+                    className="dark-surface-card flex items-center gap-3 rounded-xl p-3.5 hover:border-white/25 transition-colors duration-150"
                   >
-                    <PhoneCall className="h-5 w-5 text-[#FACC15] shrink-0" />
+                    <PhoneCall className="h-5 w-5 text-[#F4B183] shrink-0" />
                     <div>
-                      <p className="font-mono text-[10px] uppercase text-emerald-200">
-                        24/7 Direct Phone
+                      <p className="text-xs text-white/65">24/7 Direct Phone</p>
+                      <p className="text-sm font-bold text-white tabular-data">
+                        {COMPANY.phoneDisplay}
                       </p>
-                      <p className="text-sm font-bold text-white">{COMPANY.phoneDisplay}</p>
                     </div>
                   </a>
 
                   <a
                     href={`mailto:${COMPANY.email}`}
-                    className="flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-3.5 hover:bg-white/10 transition"
+                    className="dark-surface-card flex items-center gap-3 rounded-xl p-3.5 hover:border-white/25 transition-colors duration-150"
                   >
-                    <Mail className="h-5 w-5 text-[#FACC15] shrink-0" />
+                    <Mail className="h-5 w-5 text-[#F4B183] shrink-0" />
                     <div>
-                      <p className="font-mono text-[10px] uppercase text-emerald-200">Email</p>
+                      <p className="text-xs text-white/65">Email</p>
                       <p className="text-sm font-semibold text-white">{COMPANY.email}</p>
                     </div>
                   </a>
@@ -848,19 +823,19 @@ export default function App() {
                     href={COMPANY.tiktokUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-3.5 hover:bg-white/10 transition"
+                    className="dark-surface-card flex items-center gap-3 rounded-xl p-3.5 hover:border-white/25 transition-colors duration-150"
                   >
-                    <PlayCircle className="h-5 w-5 text-[#FACC15] shrink-0" />
+                    <PlayCircle className="h-5 w-5 text-[#F4B183] shrink-0" />
                     <div>
-                      <p className="font-mono text-[10px] uppercase text-emerald-200">TikTok</p>
+                      <p className="text-xs text-white/65">TikTok</p>
                       <p className="text-sm font-semibold text-white">{COMPANY.tiktokHandle}</p>
                     </div>
                   </a>
 
-                  <div className="flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-3.5">
-                    <MapPin className="h-5 w-5 text-[#FACC15] shrink-0" />
+                  <div className="dark-surface-card flex items-center gap-3 rounded-xl p-3.5">
+                    <MapPin className="h-5 w-5 text-[#F4B183] shrink-0" />
                     <div>
-                      <p className="font-mono text-[10px] uppercase text-emerald-200">Head Office</p>
+                      <p className="text-xs text-white/65">Head Office</p>
                       <p className="text-sm font-semibold text-white">{COMPANY.officeAddress}</p>
                     </div>
                   </div>
@@ -869,24 +844,19 @@ export default function App() {
 
               <form
                 onSubmit={handleQuoteSubmit}
-                className="lg:col-span-7 rounded-3xl border border-[#D4E2DA] bg-[#F6FAF7] p-6 sm:p-8 space-y-4"
+                className="lg:col-span-7 rounded-2xl border border-[#D4DCD4] bg-white p-6 sm:p-8 space-y-4"
               >
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-[#0A5C36] font-semibold">
-                    Quick Quote Request
-                  </p>
-                  <h3 className="text-2xl font-bold text-[#062C1E] mt-0.5">
-                    Send your project details straight to WhatsApp
-                  </h3>
-                </div>
+                <h3 className="text-2xl font-bold text-[#08241A]">
+                  Send your project details straight to WhatsApp
+                </h3>
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label
                       htmlFor="quote-name"
-                      className="block font-mono text-[11px] uppercase text-[#4C6257] mb-1.5"
+                      className="block text-xs font-semibold text-[#3C5248] mb-1.5"
                     >
-                      Your Name
+                      Your name
                     </label>
                     <input
                       id="quote-name"
@@ -895,15 +865,15 @@ export default function App() {
                       value={quoteName}
                       onChange={(e) => setQuoteName(e.target.value)}
                       placeholder="e.g. Mr. Adewale"
-                      className="w-full rounded-xl border border-[#CFE0D6] bg-white px-3.5 py-2.5 text-sm text-[#0B1F16] placeholder:text-[#7D9488] focus:border-[#0A5C36] focus:outline-none"
+                      className="w-full rounded-xl border border-[#CBD4CC] bg-[#FAF9F5] px-3.5 py-2.5 text-sm text-[#10231B] placeholder:text-[#788C81] focus:border-[#C8501E] focus:outline-none"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="quote-loc"
-                      className="block font-mono text-[11px] uppercase text-[#4C6257] mb-1.5"
+                      className="block text-xs font-semibold text-[#3C5248] mb-1.5"
                     >
-                      Property Location
+                      Property location
                     </label>
                     <input
                       id="quote-loc"
@@ -912,7 +882,7 @@ export default function App() {
                       value={quoteLocation}
                       onChange={(e) => setQuoteLocation(e.target.value)}
                       placeholder="e.g. Bodija, Ibadan / Lekki, Lagos"
-                      className="w-full rounded-xl border border-[#CFE0D6] bg-white px-3.5 py-2.5 text-sm text-[#0B1F16] placeholder:text-[#7D9488] focus:border-[#0A5C36] focus:outline-none"
+                      className="w-full rounded-xl border border-[#CBD4CC] bg-[#FAF9F5] px-3.5 py-2.5 text-sm text-[#10231B] placeholder:text-[#788C81] focus:border-[#C8501E] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -920,15 +890,15 @@ export default function App() {
                 <div>
                   <label
                     htmlFor="quote-svc"
-                    className="block font-mono text-[11px] uppercase text-[#4C6257] mb-1.5"
+                    className="block text-xs font-semibold text-[#3C5248] mb-1.5"
                   >
-                    Service Needed
+                    Service needed
                   </label>
                   <select
                     id="quote-svc"
                     value={quoteService}
                     onChange={(e) => setQuoteService(e.target.value)}
-                    className="w-full rounded-xl border border-[#CFE0D6] bg-white px-3.5 py-2.5 text-sm text-[#0B1F16] focus:border-[#0A5C36] focus:outline-none"
+                    className="w-full rounded-xl border border-[#CBD4CC] bg-[#FAF9F5] px-3.5 py-2.5 text-sm text-[#10231B] focus:border-[#C8501E] focus:outline-none"
                   >
                     {SERVICES.map((s) => (
                       <option key={s.id} value={s.title}>
@@ -941,9 +911,9 @@ export default function App() {
                 <div>
                   <label
                     htmlFor="quote-note"
-                    className="block font-mono text-[11px] uppercase text-[#4C6257] mb-1.5"
+                    className="block text-xs font-semibold text-[#3C5248] mb-1.5"
                   >
-                    Appliances or Project Notes
+                    Appliances or project notes
                   </label>
                   <textarea
                     id="quote-note"
@@ -951,16 +921,16 @@ export default function App() {
                     value={quoteNote}
                     onChange={(e) => setQuoteNote(e.target.value)}
                     placeholder="Share what you want powered or the electrical work required."
-                    className="w-full rounded-xl border border-[#CFE0D6] bg-white px-3.5 py-2.5 text-sm text-[#0B1F16] placeholder:text-[#7D9488] focus:border-[#0A5C36] focus:outline-none"
+                    className="w-full rounded-xl border border-[#CBD4CC] bg-[#FAF9F5] px-3.5 py-2.5 text-sm text-[#10231B] placeholder:text-[#788C81] focus:border-[#C8501E] focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A5C36] px-5 py-3.5 text-sm font-semibold text-white hover:bg-[#062C1E] transition cursor-pointer"
+                  className="press-cta trim-label w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#C8501E] px-5 py-3.5 text-sm font-semibold text-white hover:bg-[#AE4316] cursor-pointer"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#FACC15]" />
-                  Send Quote Request via WhatsApp
+                  <MessageCircle className="h-4 w-4" />
+                  Send quote request via WhatsApp
                 </button>
               </form>
             </div>
@@ -968,13 +938,13 @@ export default function App() {
         </section>
       </main>
 
-      {/* Clean Forest-Emerald Footer */}
-      <footer className="bg-[#062C1E] text-emerald-100/80 pt-12 pb-10">
+      {/* Deep Forest Slate Footer */}
+      <footer className="dark-band bg-[#08241A] text-white/80 pt-12 pb-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-white/12 text-xs">
             <div className="lg:col-span-2">
               <p className="font-display text-lg font-bold text-white mb-2">{COMPANY.name}</p>
-              <p className="leading-relaxed max-w-md text-emerald-100/80">
+              <p className="leading-relaxed max-w-md text-white/75">
                 Registered electrical and solar engineering company ({COMPANY.rcNumber}) delivering
                 hybrid solar installations, lithium and tubular inverter systems, switchboard
                 upgrades, and 24/7 fault support across {COMPANY.coverage}.
@@ -982,13 +952,11 @@ export default function App() {
             </div>
 
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-[#FACC15] mb-3">
-                Navigation
-              </p>
+              <p className="text-xs font-semibold text-[#F4B183] mb-3">Navigation</p>
               <ul className="space-y-2">
                 {NAV_ITEMS.slice(0, 5).map((item) => (
                   <li key={item.id}>
-                    <a href={item.href} className="hover:text-white transition">
+                    <a href={item.href} className="hover:text-white hover:underline transition">
                       {item.label}
                     </a>
                   </li>
@@ -997,12 +965,13 @@ export default function App() {
             </div>
 
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-[#FACC15] mb-3">
-                24/7 Support &amp; Policies
-              </p>
+              <p className="text-xs font-semibold text-[#F4B183] mb-3">24/7 support and policies</p>
               <ul className="space-y-2">
                 <li>
-                  <a href={COMPANY.phoneHref} className="text-white font-mono hover:text-[#FACC15]">
+                  <a
+                    href={COMPANY.phoneHref}
+                    className="text-white font-mono hover:text-[#F4B183] tabular-data"
+                  >
                     {COMPANY.phoneDisplay}
                   </a>
                 </li>
@@ -1010,25 +979,25 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setLegalModal("warranty")}
-                    className="hover:text-white transition cursor-pointer"
+                    className="hover:text-white hover:underline transition cursor-pointer"
                   >
-                    Warranty &amp; Workmanship Terms
+                    Warranty and workmanship terms
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
                     onClick={() => setLegalModal("privacy")}
-                    className="hover:text-white transition cursor-pointer"
+                    className="hover:text-white hover:underline transition cursor-pointer"
                   >
-                    Client Privacy Notice
+                    Client privacy notice
                   </button>
                 </li>
               </ul>
             </div>
           </div>
 
-          <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-emerald-100/90">
+          <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-white/75">
             <span>
               © {new Date().getFullYear()} {COMPANY.name}. All rights reserved.
             </span>
@@ -1041,28 +1010,25 @@ export default function App() {
 
       {legalModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#041F15]/80 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#08241A]/80 backdrop-blur-sm p-4"
           onClick={() => setLegalModal(null)}
         >
           <div
-            className="relative max-w-lg w-full rounded-2xl border border-[#D4E2DA] bg-white p-6 sm:p-7 text-[#0B1F16] shadow-2xl"
+            className="panel-enter relative max-w-lg w-full rounded-2xl border border-[#CBD4CC] bg-[#FAF9F5] p-6 sm:p-7 text-[#10231B]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setLegalModal(null)}
               aria-label="Close modal"
-              className="absolute right-4 top-4 rounded-full bg-[#EFF6F2] p-1.5 text-[#062C1E] hover:bg-[#DCE8E1] cursor-pointer"
+              className="absolute right-4 top-4 rounded-full bg-[#ECEFE8] p-1.5 text-[#08241A] hover:bg-[#DDE3D8] cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-[#0A5C36] font-semibold mb-1">
-              {COMPANY.name}
-            </p>
-            <h3 className="text-2xl font-bold text-[#062C1E] mb-3">
-              {legalModal === "warranty" ? "Warranty & Workmanship Terms" : "Client Privacy Notice"}
+            <h3 className="text-2xl font-bold text-[#08241A] mb-3">
+              {legalModal === "warranty" ? "Warranty and workmanship terms" : "Client privacy notice"}
             </h3>
-            <p className="text-sm text-[#354B40] leading-relaxed">
+            <p className="text-sm text-[#354B40] leading-relaxed max-w-[64ch]">
               {legalModal === "warranty"
                 ? "All solar panels, inverters, batteries, and switchgear supplied by Aderoju Energy Systems LTD carry full manufacturer warranty plus documented installation workmanship sign-off after load testing. Preventative maintenance and 24/7 fault support are available on request."
                 : "Contact details shared via our quote form, WhatsApp line, or email are used strictly to prepare your site audit, load calculation, and installation proposal. We never sell or share client contact information with third parties."}
