@@ -10,11 +10,16 @@ interface ProjectCaseModalProps {
 export function ProjectCaseModal({ project, onClose }: ProjectCaseModalProps) {
   useEffect(() => {
     if (!project) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [project, onClose]);
 
   if (!project) return null;
@@ -25,7 +30,10 @@ export function ProjectCaseModal({ project, onClose }: ProjectCaseModalProps) {
       onClick={onClose}
     >
       <div
-        className="panel-enter relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#CBD4CC] bg-[#FAF9F5] text-[#10231B]"
+        role="dialog"
+        aria-modal="true"
+        aria-label={project.title}
+        className="panel-enter relative max-h-[90vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-3xl border border-[#CBD4CC] bg-[#FAF9F5] text-[#10231B]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -50,7 +58,7 @@ export function ProjectCaseModal({ project, onClose }: ProjectCaseModalProps) {
 
         <div className="p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#3C5248] mb-2">
-            <span className="font-semibold text-[#C8501E]">{project.category}</span>
+            <span className="font-semibold text-[#A83B10]">{project.category}</span>
             <span>·</span>
             <span className="inline-flex items-center gap-1">
               <MapPin className="h-3.5 w-3.5 text-[#C8501E]" />

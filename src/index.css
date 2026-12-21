@@ -105,16 +105,18 @@
 }
 
 /* Dark surface elevation: subtle 1px hairline + faint top-edge highlight */
-.dark-surface-card {
-  background-color: var(--surface-slate-elevated);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
+@layer components {
+  .dark-surface-card {
+    background-color: var(--surface-slate-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
 
-.dark-surface-card-featured {
-  background-color: #0e3326;
-  border: 1px solid rgba(244, 177, 131, 0.55);
-  box-shadow: inset 0 1px 0 rgba(244, 177, 131, 0.35);
+  .dark-surface-card-featured {
+    background-color: #0e3326;
+    border: 1px solid rgba(244, 177, 131, 0.55);
+    box-shadow: inset 0 1px 0 rgba(244, 177, 131, 0.35);
+  }
 }
 
 /* Tactile press feedback */

@@ -4,7 +4,6 @@ import {
   BatteryCharging,
   CheckCircle2,
   ChevronDown,
-  Clock,
   Cpu,
   Lightbulb,
   Mail,
@@ -322,14 +321,6 @@ export default function App() {
                       className="w-full aspect-[4/4] object-cover"
                     />
                   </div>
-
-                  <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:right-5 rounded-xl border border-[#CBD4CC] bg-[#FAF9F5] px-4 py-3 flex items-center gap-3">
-                    <Clock className="h-4 w-4 text-[#C8501E] shrink-0" />
-                    <div>
-                      <p className="text-xs font-semibold text-[#08241A]">24/7 Fault Desk</p>
-                      <p className="text-xs text-[#4C6257]">{COMPANY.officeAddress}</p>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -398,9 +389,6 @@ export default function App() {
                     fetchPriority="high"
                     className="h-full w-full object-cover object-center"
                   />
-                  <span className="trim-label absolute top-4 left-4 rounded-lg bg-[#08241A]/90 px-3 py-1.5 font-mono text-[11px] text-[#F4B183]">
-                    {currentService.tag}
-                  </span>
                 </div>
 
                 <div className="p-6 sm:p-8">
@@ -426,10 +414,10 @@ export default function App() {
                     )}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="press-cta trim-label inline-flex items-center justify-center gap-2 rounded-xl bg-[#C8501E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#AE4316]"
+                    className="press-cta inline-flex items-center justify-center gap-2 rounded-xl bg-[#C8501E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#AE4316]"
                   >
-                    <MessageCircle className="h-4 w-4" />
-                    Request quote for {currentService.shortTitle}
+                    <MessageCircle className="h-4 w-4 shrink-0" />
+                    <span className="trim-label">Request quote for {currentService.shortTitle}</span>
                   </a>
                 </div>
               </div>
@@ -626,7 +614,7 @@ export default function App() {
                           <span className="font-semibold text-[#10231B]">{proj.scopeSpec}</span>
                         </div>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C8501E]">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A83B10]">
                         Inspect commissioning log
                         <ArrowRight className="h-3.5 w-3.5" />
                       </span>
@@ -671,11 +659,11 @@ export default function App() {
                     loading="eager"
                     decoding="sync"
                     fetchPriority="high"
-                    className="w-full aspect-[4/5] object-cover object-top rounded-xl"
+                    className="w-full aspect-[4/5] object-cover object-top rounded-lg"
                   />
                   <div className="p-3.5 flex items-center justify-between gap-2">
                     <div>
-                      <p className="text-xs font-medium text-[#C8501E]">{COMPANY.founderTitle}</p>
+                      <p className="text-xs font-semibold text-[#A83B10]">{COMPANY.founderTitle}</p>
                       <p className="text-sm font-bold text-[#08241A]">{COMPANY.founderName}</p>
                     </div>
                     <span className="font-mono text-xs font-semibold text-[#4C6257] tabular-data">
@@ -774,18 +762,24 @@ export default function App() {
                         }`}
                       />
                     </button>
-                    {open && (
-                      <p className="mt-3 text-sm text-[#354B40] leading-relaxed max-w-[64ch]">
-                        {faq.answer}
-                      </p>
-                    )}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                        open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="pt-3 text-sm text-[#354B40] leading-relaxed max-w-[64ch]">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 );
               })}
             </div>
 
             <div id="contact" className="grid lg:grid-cols-12 gap-8 items-start">
-              <div className="dark-band lg:col-span-5 rounded-2xl bg-[#08241A] text-white p-6 sm:p-8 space-y-5 border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+              <div className="dark-band lg:col-span-5 rounded-3xl bg-[#08241A] text-white p-6 sm:p-8 space-y-5 border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
                 <h2 className="text-3xl font-bold text-white leading-tight">
                   Talk directly with our engineering desk
                 </h2>
@@ -844,7 +838,7 @@ export default function App() {
 
               <form
                 onSubmit={handleQuoteSubmit}
-                className="lg:col-span-7 rounded-2xl border border-[#D4DCD4] bg-white p-6 sm:p-8 space-y-4"
+                className="lg:col-span-7 rounded-3xl border border-[#D4DCD4] bg-white p-6 sm:p-8 space-y-4"
               >
                 <h3 className="text-2xl font-bold text-[#08241A]">
                   Send your project details straight to WhatsApp
